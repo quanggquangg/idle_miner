@@ -1,0 +1,3 @@
+đỉnh (điểm, so với khung cao nhất): [1, 0, 1, 0]
+bề ngang: [8, 8, 8, 8]
+% điểm đổi sang khung sau: [79, 76, 86, 76]

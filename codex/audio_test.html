@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thử âm thanh lò · Mỏ pha lê</title>
+<style>
+  :root{color-scheme:dark;font:16px/1.5 system-ui;background:#152021;color:#edf4ec}
+  main{max-width:32rem;margin:8vh auto;padding:1rem}
+  h1{font-size:1.7rem}button{display:block;width:100%;margin:.6rem 0;padding:.75rem 1rem;text-align:left;
+  font:inherit;background:#263739;color:inherit;border:1px solid #6a807a;border-radius:.4rem;cursor:pointer}
+  button:focus-visible{outline:2px solid #f6d480}output{color:#f6d480}
+</style>
+<main>
+  <h1>Thử âm thanh lò</h1>
+  <button id="coin">1 viên</button>
+  <button id="chain">10 viên liên tiếp cách 120 ms</button>
+  <button id="batch">mẻ 12 viên</button>
+  <button id="ruby">ruby</button>
+  <button id="mute">tắt/bật tiếng</button>
+  <output aria-live="polite" id="status"></output>
+</main>
+<script src="audio.js"></script>
+<script>
+  const actions = {
+    coin: () => Sfx.coin(1, performance.now()),
+    chain: () => {
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => Sfx.coin(1, performance.now()), i * 120);
+      }
+    },
+    batch: () => Sfx.coin(12, performance.now()),
+    ruby: () => Sfx.ruby(performance.now()),
+    mute: () => Sfx.setMuted(!Sfx.isMuted())
+  };
+  for (const [id, action] of Object.entries(actions)) {
+    document.getElementById(id).addEventListener("click", async () => {
+      await Sfx.init();
+      action();
+      document.getElementById("status").textContent = Sfx.isMuted() ? "Đang tắt tiếng" : "Đang bật tiếng";
+    });
+  }
+</script>
+</html>

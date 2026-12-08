@@ -1,0 +1,3 @@
+file | khổ | số màu | % màu viền tối nhất | % điểm lẻ | lệch sắc tối→sáng (độ, theo từng dải)
+sprite-carrier.png | 8x12 | 7 | 46.4 | 8.9 | [6]
+sprite-miner.png | 16x16 | 10 | 35.9 | 12.5 | [19, 6]
