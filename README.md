@@ -32,7 +32,8 @@ python3 evidence/check.py --lo     # chỉ phần lò
 | `src/` | Mã nguồn và hình |
 | `evidence/` | Bộ kiểm và ảnh bằng chứng của từng gói việc |
 | `goi-viec*.md` | Các gói việc đã giao cho agent thực thi |
-| `giao/` | Việc đã giao cho Codex và Antigravity |
+| `giao/` | Việc đã giao cho Codex và Antigravity; `giao/hang-doi/` là hàng đợi của trạm Codex |
+| `tram/` | Trạm Codex: tự lấy việc từ git, chạy Codex, đẩy kết quả (xem `tram/README.md`) |
 | `codex/`, `agy/` | Kết quả của Codex và Antigravity đã nghiệm thu |
 | `GAME_STATE.md` | Trạng thái dự án, nhật ký quyết định, việc còn mở |
 | `gdd.md` | Tài liệu thiết kế (mục 11 là bản v3 đang chờ bàn) |
