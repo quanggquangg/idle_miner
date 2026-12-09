@@ -158,3 +158,9 @@ Không. Mọi file nêu ở mục 1 đã có trong thư mục.
 ## 13. Báo cáo khi xong (tối đa 350 từ)
 
 Kết quả `evidence/check.py` (số đạt trên tổng); danh sách phép cũ đã sửa và lý do; số đo: thời điểm vỡ lớp đầu khi không mua gì và khi mua theo thứ tự D, E, D, E, A ngay khi đủ tiền, số pha lê sau 60 giây và 300 giây, thời điểm mua được món đầu tiên; số đo C5, C13; toạ độ đã chọn (gốc số bay, nấm, đồng hồ); danh sách ảnh; chỗ làm khác gói việc và vì sao; điểm hình còn yếu; điều đã kiểm thật và chưa kiểm. Cập nhật `GAME_STATE.md`.
+
+## 1c. Thay đổi sau nghiệm thu (09/12/2026) — thắng mọi mục trên
+
+- Máu vách: `CONFIG.wall.hp` = [0.375, 7.85835, 14.07365, 17.05956, 18.75644] (bảng mục 2 nhân 0,75, để nhịp chơi nhanh hơn). Phép C3 trong `evidence/check.py` đã theo bảng này.
+- Mèo: bỏ hoạt cảnh liếm chân (`lick`) khỏi chuỗi hoạt động; cấu hình `lick` còn trong `CONFIG.kitty` nhưng không được gọi.
+- Soát chéo Codex đợt 6 (`codex/REVIEW_C.md`): 15/16 phép đạt; hai điểm "không đạt" chính là hai thay đổi trên, không phải lỗi.
