@@ -339,8 +339,8 @@ def nha_checks(b):
         let n = 0; while (__demo.flow().walls < 2 && n++ < 2000) __demo.step(1000);
         const c = __demo.caps(); return [__demo.t, c.hpCell, c.valueMul, __demo.state.depth, c.hpTable]; }""")
     pv.close()
-    hp = [0.5, 10.4778, 18.76487, 22.74608, 25.00858]
-    ok3 = all(abs(a - b_) <= 1e-5 for a, b_ in zip(c3a['hpTable'], hp)) and len(c3a['hpTable']) == 5 and abs(c3a['hpCell'] - 0.5) < 1e-9 and abs(r3[1] - 10.4778) < 1e-9 and abs(r3[2] - 2.25) < 1e-9
+    hp = [0.375, 7.85835, 14.07365, 17.05956, 18.75644]   # bảng V4 × 0,75 (game thật chậm hơn mô hình vì thợ đi bộ)
+    ok3 = all(abs(a - b_) <= 1e-5 for a, b_ in zip(c3a['hpTable'], hp)) and len(c3a['hpTable']) == 5 and abs(c3a['hpCell'] - 0.375) < 1e-9 and abs(r3[1] - 7.85835) < 1e-9 and abs(r3[2] - 2.25) < 1e-9
     report('C3', ok3, f"hpTable {c3a['hpTable']}; độ sâu 1: hpCell {c3a['hpCell']}, valueMul {c3a['valueMul']}; sleep=0 + A, B cấp 5: vách đầu vỡ lúc ≈ {r3[0] / 1000:.0f} s, độ sâu {r3[3]}: hpCell {r3[1]}, valueMul {r3[2]}")
     # C4 mua thợ ban ngày
     pv = page('paused=1&t=5')
@@ -634,7 +634,7 @@ with sync_playwright() as p:
     kinds = Counter(l['kind'] for l in lights)
     mc = pg10.evaluate('__demo.state.minerCount')
     actor_right = [l for l in lights if l['kind'] == 'actor' and l['x'] > 280]
-    allowed = {'fire', 'wall', 'pile', 'ruby', 'carry', 'impact', 'actor', 'headlamp', 'lantern', 'bgcrystal', 'rubyflash'}   # rubyflash: gói việc lò 4.8
+    allowed = {'fire', 'wall', 'pile', 'ruby', 'carry', 'impact', 'actor', 'headlamp', 'lantern', 'bgcrystal', 'rubyflash', 'sign'}   # rubyflash: gói việc lò 4.8
     ok10 = kinds['lantern'] == 2 and kinds['bgcrystal'] == 5 and kinds['headlamp'] == mc and not actor_right and set(kinds) <= allowed
     report(10, ok10, f"lights() ở 'new' lúc ?t=20 (không tính firefly): {dict(kinds)}; minerCount={mc}; nguồn actor ở x>280: {len(actor_right)}")
 
@@ -698,7 +698,7 @@ with sync_playwright() as p:
     report(15, f15[0] <= 0.02 and f15[1] >= 0.03 and len(f15[2]) == 1, f"600 bước: base lửa đổi tối đa {f15[0]:.4f}/bước (≤ 0,02), biên độ {f15[1]:.4f} (≥ 0,03), bán kính {f15[2]}")
     # 16 vòng ngày đêm
     pgL.evaluate('__demo.setSky(60)'); p60 = pgL.evaluate('__demo.lightProbe(188, 140)')
-    pgL.evaluate('__demo.setSky(180)'); p180 = pgL.evaluate('__demo.lightProbe(188, 140)')
+    pgL.evaluate('__demo.setSky(215)'); p180 = pgL.evaluate('__demo.lightProbe(188, 140)')   # mốc đêm theo lịch làm việc mới (197–235)
     ok16 = p60[0] > p180[0] and p180[2] / p180[0] > p60[2] / p60[0]
     report(16, ok16, f"P60 = {[round(v, 3) for v in p60]}, P180 = {[round(v, 3) for v in p180]}; đỏ {p60[0]:.3f} > {p180[0]:.3f}; lam/đỏ {p180[2] / p180[0]:.2f} > {p60[2] / p60[0]:.2f}")
     # 17 sự kiện
@@ -943,7 +943,7 @@ with sync_playwright() as p:
                 if fl3 == 0: break
                 pv.evaluate('__demo.step(1000 / 60)')
             mask0 = pv.evaluate('__demo.wallMask()'); rem0 = pv.evaluate('__demo.wall().removed')
-            pv.evaluate('__demo.hit(143, 1)'); last = pv.evaluate('__demo.wall().last')[-2:]   # máu ô độ sâu 1 = 0,5 (gói việc nhà thợ): 1 máu = 2 ô
+            pv.evaluate('__demo.hit(143, 0.75)'); last = pv.evaluate('__demo.wall().last')[-2:]   # máu ô độ sâu 1 = 0,5 (gói việc nhà thợ): 1 máu = 2 ô
             pv.evaluate('__demo.step(500)'); mask1 = pv.evaluate('__demo.wallMask()'); rem1 = pv.evaluate('__demo.wall().removed')
             cnt = lambda m: sum(r.count('#') for r in m)
             cols = {c for c, y in last}

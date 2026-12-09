@@ -80,3 +80,13 @@
 - Chưa làm, chờ chủ studio bàn lại kịch bản: bản thiết kế v3 (`gdd.md` mục 11: mỏ 5 tầng, 5 thời kỳ, chuỗi luyện, chế tạo, đơn hàng, tay nghề, thành tựu). Gói `goi-viec-chieu-sau.md` (nhánh chuyên môn, Bản Vẽ) đã viết và soát nhưng hoãn.
 - Chờ soát chéo: `giao/VIEC_CODEX_6.md` (Codex soát gói C và phần mèo).
 - Điểm yếu đã biết: đêm gần giống ngày; thợ mua cùng lúc bước ra chồng lên nhau; nhịp thật chậm hơn mô hình V4 (lớp đầu ~498 s so với 364 s) vì mô hình không tính thời gian thợ đi bộ; hiệu năng 4,5–5,6 ms mỗi khung (ngưỡng 6), chưa thử trên điện thoại; hoạt cảnh mèo liếm chân khó đọc.
+
+## Cập nhật 09/12/2026, buổi sáng (người điều phối sửa các chỗ chưa ổn)
+
+- Đêm rõ hơn: màu khe trời theo lịch làm việc (trắng suốt ca làm, cam lúc tan ca, xanh trăng suốt đêm), ánh sáng nền dịu và lạnh hơn về đêm (`CONFIG.light2.night`), đèn lồng sáng hơn, thêm 5 đom đóm chỉ ra ban đêm.
+- Đèn nhỏ rọi biển chiếc giường và chuông (`CONFIG.light2.sign`, loại nguồn sáng `sign`).
+- Thợ mua cùng lúc ra khỏi nhà lần lượt, cách nhau `CONFIG.home.exitGapMs` = 700 ms.
+- Người và mèo luôn ở lớp trên cùng: hàm `actor()` khoét lớp tự phát sáng theo hình bóng nhân vật, nên mảnh pha lê trên đống và nấm phát sáng không còn đè lên người đi ngang.
+- Mèo bỏ hoạt cảnh liếm chân (khó đọc), thay bằng ngẩng nhìn.
+- Vách mềm hơn 25% (`CONFIG.wall.hp` = bảng V4 × 0,75) để bù thời gian thợ đi bộ mà mô hình không tính: lớp đầu vỡ ở khoảng 355 giây khi mua D, E, D, E, A ngay khi đủ tiền (mô hình: 364).
+- Phép kiểm sửa theo: 10 (thêm loại `sign`), 16 (mốc đêm 215), L4 (`hit(143, 0.75)`), C3 (bảng máu mới). Bộ kiểm 68/68.
